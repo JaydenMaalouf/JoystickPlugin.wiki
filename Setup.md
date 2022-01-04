@@ -1,7 +1,7 @@
 # Download
 
 Download the Latest version  
-[UE4 4.25](https://github.com/JaydenMaalouf/JoystickPlugin/releases/download/latest/JoystickPlugin-4.25.zip) - [UE4 4.26](https://github.com/JaydenMaalouf/JoystickPlugin/releases/download/latest/JoystickPlugin-4.26.zip) - [UE4 4.27](https://github.com/JaydenMaalouf/JoystickPlugin/releases/download/latest/JoystickPlugin-4.27.zip)
+[UE4 4.25](https://github.com/JaydenMaalouf/JoystickPlugin/releases/latest/download/JoystickPlugin-4.25.zip) - [UE4 4.26](https://github.com/JaydenMaalouf/JoystickPlugin/releases/latest/download/JoystickPlugin-4.26.zip) - [UE4 4.27](https://github.com/JaydenMaalouf/JoystickPlugin/releases/latest/download/JoystickPlugin-4.27.zip)
 
 # Installation
 
