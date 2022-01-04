@@ -15,7 +15,7 @@ Alternatively Effect objects are Blueprintable and have their own Tick - such th
 3. In the search bar, type `ForceFeedback` and choose your Effect type  
 ![](https://user-images.githubusercontent.com/7008565/148009077-abf673e0-ccbe-40e5-8fdc-753b9afbdc5f.png)
 4. Name your Asset and Save
-5. From here you can override the class Defaults and Effect Data - as well as override some functions exposed to the Effect itself  
+5. From here you can override the Effect Data - as well as override some functions exposed to the Effect itself  
 ![](https://user-images.githubusercontent.com/7008565/148010442-97b887f6-1fa0-4d0a-95f3-791a701a4ef0.png)
 
 # Spawn Force Feedback Effect
