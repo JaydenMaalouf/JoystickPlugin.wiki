@@ -72,5 +72,5 @@ Alternatively Effect objects are Blueprintable and have their own Tick - such th
 > ℹ️ **If you're using a Force Feedback Component, this is already handled by the Component**
 
 Sometimes during Gameplay you may want to spawn an effect from an Event  
-You can achieve this within the Joystick Plugin by calling `Create Effect`  
-![](https://user-images.githubusercontent.com/7008565/148010300-975e6632-ca54-4105-ad68-24e42178d236.png)
+You can achieve this within the Joystick Plugin by constructing the effect type with `Auto Start` and `Auto Init` enabled
+![image](https://user-images.githubusercontent.com/7008565/187139584-3f550b6f-fee3-4d3f-acea-b1da87f712a4.png)
