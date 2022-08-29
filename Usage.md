@@ -24,8 +24,7 @@ However, the Logitech wheel may map the Accelerator as 0 and 1 (0 being not pres
 * Below that you'll see the Device Configurations section  
 ![](https://user-images.githubusercontent.com/7008565/148002486-89967102-edc4-4174-8d08-50be4f505842.png)
 * Under the Axis Properties we can add remappings to adjust how Unreal reads our inputs  
-![](https://user-images.githubusercontent.com/7008565/148002728-058cd9df-398d-4d36-9459-cacfc811cc5d.png)
-> ℹ️ **Axis Properties correspond to the Axis Index**: *you may need to experiment to determine the correct index*
+![image](https://user-images.githubusercontent.com/7008565/187138923-5fe58be0-e9ca-491f-8a09-37dfe0263e7f.png)
 
 # Delegates
 
@@ -38,15 +37,13 @@ This delegate is used to let a Developer know when the Joystick is ready to send
 Before this Delegate is called, no inputs will be processed  
 ![](https://user-images.githubusercontent.com/7008565/148010821-b7799725-1db1-4d81-a379-5ee557be0bfa.png)
 
-## Joystick Device Manager Delegates
-
 * **JoystickPluggedIn**  
 This fires off when a Joystick has been plugged in and is registered by the plugin as a valid device  
-![](https://user-images.githubusercontent.com/7008565/148010889-74626efc-1453-4850-8dc8-07014b58dc38.png)
+![image](https://user-images.githubusercontent.com/7008565/187139131-96bec814-afa5-4bca-a48a-44505bb58f78.png)
 
 * **JoystickUnplugged**  
 This is fired off when a valid Joystick has been unplugged  
-![](https://user-images.githubusercontent.com/7008565/148010994-d56524c8-fe18-4581-b8b3-d00de431e75b.png)
+![image](https://user-images.githubusercontent.com/7008565/187139203-a24b0f71-86d5-4637-93cd-970b31831d13.png)
 
 # Force Feedback
 
