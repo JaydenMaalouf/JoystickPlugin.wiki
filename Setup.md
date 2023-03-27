@@ -9,6 +9,26 @@ In your Project directory, extract the contents on the ZIP file in your Plugins 
 It should look like so:  
 ![](https://user-images.githubusercontent.com/7008565/148001240-f5ba676e-d615-4cd6-83a1-4f741201ad64.png)
 
+# Compile the Plugin
+## Linux
+
+1. Generate Project Files
+    1. Right Click Project file (`.uproject`)
+    2. Click `Open With Other Application`
+    3. Open with `Unreal Engine Generate Project Files`
+2. Compile Project
+    1. Open terminal from your project root
+    2. Run `make`
+
+## Windows
+
+1. Generate Project Files
+    1. Right Click Project file (`.uproject`)
+    2. Click `Generate Project Files`
+2. Compile Project
+    1. Open the generated `.sln` file
+    2. Build Solution
+
 # Enabling the Plugin
 
 1. Open your Unreal Project then navigate to the Plugins Browser (under the Edit -> Plugins sub-menu)  
