@@ -8,9 +8,13 @@
 
 ### Previous versions
 
+#### 3.3.0
+
+[UE5 5.1](https://github.com/JaydenMaalouf/JoystickPlugin/releases/download/3.3.0/JoystickPlugin-5.1.zip)
+
 #### 3.0.0
 
-[UE5 5.0](https://github.com/JaydenMaalouf/JoystickPlugin/releases/download/3.0.0/JoystickPlugin-5.0.zip) - [UE5 5.1](https://github.com/JaydenMaalouf/JoystickPlugin/releases/download/3.3.0/JoystickPlugin-5.1.zip)
+[UE5 5.0](https://github.com/JaydenMaalouf/JoystickPlugin/releases/download/3.0.0/JoystickPlugin-5.0.zip)
 
 #### 2.2.10
 
