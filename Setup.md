@@ -53,4 +53,5 @@ It should look like so:
 2. Under the Project section, you'll find a category called `Input Devices`  
    ![](https://user-images.githubusercontent.com/7008565/148001503-027f1438-fcc4-437d-866f-29160ec04c3a.png)
 3. Enable the Joystick Plugin (you may need to restart your editor)  
-   ![](https://user-images.githubusercontent.com/7008565/148001621-89f54b59-546d-433b-bf13-6d0d80fd18f6.png)
+   ![image](https://github.com/user-attachments/assets/eafb842b-a106-43ac-8fc8-19cd06084262)
+
