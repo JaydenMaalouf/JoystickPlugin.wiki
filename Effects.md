@@ -1,0 +1,1 @@
+This page will detail each effect type and it's (potential) use cases
