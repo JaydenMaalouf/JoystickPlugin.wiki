@@ -2,7 +2,8 @@ This page will detail each effect type and it's (potential) use cases
 
 # Constant Force
 
-- **Description:** Applies a steady force in one direction.
+Applies a steady force in one direction.
+
 - **Usage:**
 
   - Steering resistance: Simulate a car's resistance when turning at high speed.
@@ -12,7 +13,7 @@ This page will detail each effect type and it's (potential) use cases
   - `Direction`: Specifies the direction of the force (Polar, Cartesian, or Spherical).
   - `Level`: Magnitude of the constant force. Range: `-1 to 1` (negative values reverse direction).
   - `Length`: Duration in seconds (`0` for infinite).
-- \*_Use Case (Steering resistance):_:
+- **Use Case (Steering resistance)**:
   - Example values:
     - `Direction`: Towards the center axis.
     - `Level`: `0.25` for moderate resistance.
@@ -20,7 +21,8 @@ This page will detail each effect type and it's (potential) use cases
 
 # Sine Wave (Periodic Effect)
 
-- **Description:** Creates oscillating forces in a sine wave pattern.
+Creates oscillating forces in a sine wave pattern.
+
 - **Usage:**
 
   - Engine vibration: Simulate the car's engine revs with a subtle, constant vibration.
@@ -41,7 +43,8 @@ This page will detail each effect type and it's (potential) use cases
 
 # Square Wave (Periodic Effect)
 
-- **Description:** Alternates between high and low forces abruptly.
+Alternates between high and low forces abruptly.
+
 - **Usage:**
 
   - Rumble strips: Simulate the bumpy sensation when driving over track edges.
@@ -56,7 +59,8 @@ This page will detail each effect type and it's (potential) use cases
 
 # Triangle Wave (Periodic Effect)
 
-- **Description:** Produces a triangular wave pattern with linear transitions.
+Produces a triangular wave pattern with linear transitions.
+
 - **Usage:**
 
   - Gradual road undulations: Simulate smoother, repeating road bumps or slopes.
@@ -85,7 +89,8 @@ This page will detail each effect type and it's (potential) use cases
 
 # Ramp Force
 
-- **Description:** A force that gradually increases or decreases.
+A force that gradually increases or decreases.
+
 - **Usage:**
 
   - Acceleration feedback: Gradual force increase as speed builds up.
@@ -103,7 +108,8 @@ This page will detail each effect type and it's (potential) use cases
 
 # Condition Effects
 
-- **Description:** Alters the force dynamically based on axis positions (e.g., friction, spring, or damper).
+Alters the force dynamically based on axis positions (e.g., friction, spring, or damper).
+
 - **Usage:**
 
   - Steering feedback: Simulate spring-like centering forces when turning the wheel.
@@ -132,8 +138,8 @@ This page will detail each effect type and it's (potential) use cases
 # Additional Notes
 
 - Direction Values
-   - **Polar**: Angle in degrees from `0` (up).
-   - **Cartesian**: `[x, y]` components.
+  - **Polar**: Angle in degrees from `0` (up).
+  - **Cartesian**: `[x, y]` components.
 
 ## Choosing the Right Effect for Each Scenario
 
