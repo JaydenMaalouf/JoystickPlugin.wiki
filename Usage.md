@@ -22,6 +22,9 @@ For example:
 - On the Thrustmaster T300RS, the Accelerator is mapped between 1 and 0 (1 being not pressed)
 - However, the Logitech wheel may map the Accelerator as 0 and 1 (0 being not pressed)
 
+> 💡 **Device Profiles**  
+> Many popular devices already have pre-configured profiles that automatically apply optimal settings. Check the [Profiles](Profiles) guide to see if your device is supported, or learn how to create your own profile.
+
 #### Configuring Input Remapping
 
 1. In the **Project Settings**, navigate to the **Plugins** section (near the bottom)
@@ -37,3 +40,5 @@ For example:
 5. Under the **Axis Properties**, you can add remappings to adjust how Unreal reads your inputs
 
 ![image](https://user-images.githubusercontent.com/7008565/187138923-5fe58be0-e9ca-491f-8a09-37dfe0263e7f.png)
+
+> ℹ️ **Note:** User-configured Device Configurations take precedence over profile settings. If a profile exists for your device but you've manually configured it, your manual settings will be used instead.
