@@ -7,21 +7,14 @@ This guide will walk you through downloading, installing, and enabling the Joyst
 > 📘 **Note**  
 > For blueprint only projects, the plugin will work during development but does not work in a shipping build due to the way Unreal Engine compiles a blueprint only project. If you need to ship your project, simply add a dummy C++ file to the project. More information can be found [here](https://forums.unrealengine.com/t/plugin-failed-to-load-because-module-could-not-be-found/472360/2).
 
-### Prerelease
-
-#### 4.0.0-rc.182
-
-- [UE5 5.6](https://github.com/JaydenMaalouf/JoystickPlugin/releases/download/4.0.0-rc.182/JoystickPlugin-5.6.zip)
-- [UE5 5.5](https://github.com/JaydenMaalouf/JoystickPlugin/releases/download/4.0.0-rc.182/JoystickPlugin-5.5.zip)
-- [UE5 5.4](https://github.com/JaydenMaalouf/JoystickPlugin/releases/download/4.0.0-rc.182/JoystickPlugin-5.4.zip)
-
 ### Latest Stable
 
-#### 3.8.0
+#### 4.4.0
 
-- [UE5 5.6](https://github.com/JaydenMaalouf/JoystickPlugin/releases/download/3.8.0/JoystickPlugin-5.6.zip)
-- [UE5 5.5](https://github.com/JaydenMaalouf/JoystickPlugin/releases/download/3.8.0/JoystickPlugin-5.5.zip)
-- [UE5 5.4](https://github.com/JaydenMaalouf/JoystickPlugin/releases/download/3.8.0/JoystickPlugin-5.4.zip)
+- [UE5 5.7](https://github.com/JaydenMaalouf/JoystickPlugin/releases/download/4.4.0/JoystickPlugin-5.7.zip)
+- [UE5 5.6](https://github.com/JaydenMaalouf/JoystickPlugin/releases/download/4.4.0/JoystickPlugin-5.6.zip)
+- [UE5 5.5](https://github.com/JaydenMaalouf/JoystickPlugin/releases/download/4.4.0/JoystickPlugin-5.5.zip)
+- [UE5 5.4](https://github.com/JaydenMaalouf/JoystickPlugin/releases/download/4.4.0/JoystickPlugin-5.4.zip)
 
 ## Installation
 
