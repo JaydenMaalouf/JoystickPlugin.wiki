@@ -1,219 +1,174 @@
-# Device Profiles
+# Profiles
 
-Device Profiles are pre-configured input mappings that automatically apply optimal settings for specific joystick and controller models. This system eliminates the need for manual configuration and ensures consistent, accurate input handling across different devices.
+A profile is an `.ini` file that configures one model of device: which axes to invert, what range they report, what to call each button, and how to correct its force feedback. Profiles live in the plugin's `Profiles` folder, ship with the plugin, are packaged with your game, and apply automatically when a matching device is connected.
 
-## Overview
+A profile holds the same settings as a [device configuration](Device-Configuration). The difference is where it lives: a device configuration belongs to your project, while a profile belongs to the plugin and can be shared between projects or contributed back.
 
-The Joystick Plugin includes a **profiles system** that automatically loads device configurations from `.ini` files in the `Profiles` folder. When a compatible device is detected, the plugin automatically applies the appropriate profile settings, including:
+## Bundled profiles
 
-- **Axis remapping** (input/output ranges, inversion)
-- **Button display names** (user-friendly labels)
-- **Input calibration** (offset, inversion, reranging)
+| Profile | Device | What it does |
+|---|---|---|
+| `FanatecCSLDD.ini` | Fanatec CSL DD wheel base | Steering on axis 0 as -1..1, named "Steering". Pedals on axes 2 and 3 inverted and mapped to 0..1. Buttons 4 and 5 named "Paddle Shift Up" and "Paddle Shift Down". |
+| `FanatecCSLElitePedalsLCV2.ini` | Fanatec CSL Elite Pedals LC V2 | Axes 0, 1 and 2 mapped from -1..1 to 0..1. |
+| `FanatecUSBPedals.ini` | Fanatec pedals over USB | Axes 0, 1 and 2 mapped to 0..1 and named Throttle, Brake and Clutch. |
+| `ThrustmasterT300RS.ini` | Thrustmaster T300 RS | Axes 1, 2 and 3 inverted. Uses the older `ProductGUID` identifier. |
+| `ThrustmasterTH8.ini` | Thrustmaster TH8 shifter | Buttons 0 to 7 named Gear1 to Gear7 and GearR. |
 
-Profiles are loaded automatically at plugin startup and take precedence over default settings, but can be overridden by user-configured settings in Project Settings.
+The profiles that are loaded are listed, read-only, under **Project Settings → Engine → Joystick Input → Profile Configurations**.
 
-## How It Works
+## How profiles and device configurations combine
 
-### Automatic Profile Loading
+When a device connects, the plugin looks for a matching profile, preferring `DeviceHash` over the legacy `ProductGUID`. It then applies any matching [device configuration](Device-Configuration) from project settings on top. A hashed project configuration can override a legacy profile, and the reverse also works:
 
-1. On plugin initialization, the system scans the `Profiles` folder for `.ini` files
-2. Each profile file is parsed and loaded into memory
-3. When a device is connected, the plugin matches it to a profile using:
-   - **DeviceHash** (preferred method) - A unique hash based on device vendor, product, and version
-   - **ProductGUID** (legacy method) - The device's product GUID
+- An axis or button entry in the device configuration replaces the profile's entry with the same index. Entries for additional indices are included too.
+- The profile's device name is retained unless **Override Device Name** is enabled in the device configuration.
+- **Limit Collection Index** is taken from the device configuration when it's ticked there.
+- Force feedback corrections are taken from the device configuration only when **Override Force Feedback Properties** is ticked there. A device configuration made just to rename an axis won't undo a profile's corrections.
 
-### Profile Matching Priority
-
-The plugin checks configurations in the following order:
-
-1. **User-configured Device Configurations** (in Project Settings)
-2. **Profile Configurations** (from `.ini` files in the Profiles folder)
-3. **Default settings** (if no match is found)
-
-This means users can override profile settings if needed, but profiles provide sensible defaults out of the box.
-
-## Profile File Format
-
-Profile files are standard INI configuration files with the following structure:
-
-### Device Identification
+## File format
 
 ```ini
 [Joystick]
-DeviceHash = CD0CBE85
-```
+DeviceHash = B7FC15F8
 
-Or for legacy devices:
+[AxisProperties_0]
+DisplayName = Steering
+InputRangeMin = -1
+OutputRangeMin = -1
 
-```ini
-[Joystick]
-ProductGUID = DB1800030000044F0000B66E00000000
-```
-
-### Axis Properties
-
-Configure axis behavior using `[AxisProperties_N]` sections where `N` is the axis index (0-based):
-
-```ini
-[AxisProperties_1]
+[AxisProperties_2]
 InvertInput = true
-DisplayName = Throttle
-InputRangeMin = 1.0
-InputRangeMax = -1.0
-```
-
-**Available Axis Properties:**
-
-- `DisplayName` - Custom display name for the axis
-- `InvertInput` - Invert the input values (true/false)
-- `InputOffset` - Add an offset to input values (float)
-- `InputRangeMin` - Minimum input value (float)
-- `InputRangeMax` - Maximum input value (float)
-- `OutputRangeMin` - Minimum output value (float)
-- `OutputRangeMax` - Maximum output value (float)
-- `InvertOutput` - Invert the output values (true/false)
-
-### Button Properties
-
-Configure button behavior using `[ButtonProperties_N]` sections where `N` is the button index (0-based):
-
-```ini
-[ButtonProperties_4]
-DisplayName = Paddle Shift Up
-
-[ButtonProperties_5]
-DisplayName = Paddle Shift Down
-```
-
-**Available Button Properties:**
-
-- `DisplayName` - Custom display name for the button
-- `InvertOutput` - Invert the button output (true/false)
-
-### Complete Example
-
-Here's a complete example profile for a racing wheel:
-
-```ini
-[Joystick]
-DeviceHash = CD0CBE85
+InputRangeMin = -1
 
 [ButtonProperties_4]
 DisplayName = Paddle Shift Up
 
-[ButtonProperties_5]
-DisplayName = Paddle Shift Down
-
-[AxisProperties_1]
-InvertInput = true
-DisplayName = Throttle
-
-[AxisProperties_4]
-InvertInput = true
-DisplayName = Brake
-
-[AxisProperties_5]
-InvertInput = true
-DisplayName = Clutch
+[ForceFeedbackProperties]
+InvertSpring = true
 ```
 
-## Creating a Profile
+Booleans are `true` or `1`; anything else is false. Section names are matched case-insensitively.
 
-### Step 1: Identify Your Device
+### `[Joystick]`
 
-1. Connect your device to your computer
-2. Open your Unreal Engine project
-3. Navigate to **Project Settings** → **Plugins** → **Joystick Input**
-4. Find your device in the **Devices** list
-5. Note the **Device Hash** (or Product GUID for older devices)
+| Key | Description |
+|---|---|
+| `DeviceHash` | The device to apply the profile to. Copy it from **Connected Devices** in [Settings](Settings#information). |
+| `ProductGUID` | The identifier used by profiles from older plugin versions. Use `DeviceHash` for new profiles. |
+| `DeviceName` | Use this name in the device's input key names, the same as **Override Device Name**. |
+| `CollectionIndex` | Only connect this driver collection of the device, the same as **Limit Collection Index**. |
 
-### Step 2: Create the Profile File
+### `[AxisProperties_N]`
 
-1. Navigate to `JoystickPlugin/Profiles/` in your project
-2. Create a new `.ini` file named after your device (e.g., `LogitechG920.ini`)
-3. Add the `[Joystick]` section with your device identifier:
+`N` is the axis index, as shown in the [Joystick Viewer](Debugging#joystick-viewer).
 
-```ini
-[Joystick]
-DeviceHash = YOUR_DEVICE_HASH_HERE
-```
+| Key | Default | Description |
+|---|---|---|
+| `DisplayName` | | The name shown in key pickers. |
+| `InputOffset` | 0 | Added to the raw value before remapping. |
+| `InvertInput` | false | Flip the raw value before remapping. |
+| `InputRangeMin`, `InputRangeMax` | 0, 1 | The range the device produces. |
+| `OutputRangeMin`, `OutputRangeMax` | 0, 1 | The range you want to receive. |
+| `InvertOutput` | false | Flip the final value. |
 
-### Step 3: Configure Axes and Buttons
+Any key other than `DisplayName` turns on remapping for that axis. The processing order is the same as in [Device Configuration](Device-Configuration#axis-properties): invert input → add offset → map the input range to the output range (clamped) → invert output.
 
-1. Test your device and identify which axes/buttons need configuration
-2. Add `[AxisProperties_N]` and `[ButtonProperties_N]` sections as needed
-3. Configure the properties based on your device's behavior
+Range mapping is enabled when at least one input or output range key is present. Inversion or offset alone preserves the axis range. For example, `InvertInput = true` on its own reverses a -1..1 axis without clamping it.
 
-### Step 4: Test and Refine
+> [!IMPORTANT]
+> When range mapping is enabled, both stored ranges are used. Unset range values default to **0 to 1**. To map a pedal from -1..1 to 0..1, set `InputRangeMin = -1`; the remaining range defaults already describe the desired conversion. For a full-range -1..1 mapping, also set `OutputRangeMin = -1`.
 
-1. Restart your Unreal Engine project (profiles are loaded at startup)
-2. Test the device to ensure mappings are correct
-3. Adjust the profile as needed
+### `[ButtonProperties_N]`
 
-## Publicly Maintained Profile Repository
+| Key | Description |
+|---|---|
+| `DisplayName` | The name shown in key pickers. |
+| `InvertOutput` | Report the button as pressed when it's released, and the reverse. |
 
-**The intent is to maintain a publicly accessible repository of device profiles** that can be shared and contributed to by the community. This will allow:
+### `[ForceFeedbackProperties]`
 
-- **Community Contributions** - Users can submit profiles for their devices
-- **Automatic Updates** - Profiles can be updated and distributed with plugin releases
-- **Comprehensive Coverage** - Support for a wide range of devices without manual configuration
-- **Quality Assurance** - Profiles can be tested and validated by the community
+Some drivers read the sides of a condition effect (spring, damper, inertia, friction) the wrong way round: they apply the **Left** values when the wheel is to the right of centre. These keys correct for that, so the same effect feels the same on every device.
 
-### Contributing Profiles
+| Key | Description |
+|---|---|
+| `InvertConditions` | Swap sides for every condition type. Overrides the four keys below. |
+| `InvertSpring` | Swap sides for spring effects. |
+| `InvertDamper` | Swap sides for damper effects. |
+| `InvertInertia` | Swap sides for inertia effects. |
+| `InvertFriction` | Swap sides for friction effects. |
 
-If you've created a profile for your device, consider contributing it to the project:
+Swapping sends the effect's **Left** values as **Right** (and the reverse) and mirrors its **Center**. See [Effect Types](Effect-Types) for what those values do.
 
-1. Test your profile thoroughly with your device
-2. Ensure the profile follows the standard format
-3. Submit a pull request or issue with your profile file
-4. Include information about your device model and any special considerations
+> [!TIP]
+> To check whether a device needs this, play a one-sided spring in the [Haptic Effect Editor](Haptic-Effect-Editor): **Left Coefficient** 0 and **Right Coefficient** 0.8. It should only resist when you turn the wheel right. If it resists when you turn left instead, the device needs `InvertSpring`.
 
-### Profile Naming Convention
+## Creating a profile
 
-When creating profiles, use descriptive names that include:
+### From a device configuration
 
-- Manufacturer name
-- Device model
-- Variant (if applicable)
+The easiest way is to set the device up in project settings first, then convert it:
 
-Examples:
+1. Create and tune a [device configuration](Device-Configuration) for the device.
+2. Click **Convert to Profile** on its entry.
+3. Enter a **Profile Name**, such as the make and model, and click **Convert**.
 
-- `FanatecCSLDD.ini`
-- `ThrustmasterT300RS.ini`
-- `LogitechG920.ini`
+<!-- IMG: profiles-convert-to-profile.png — a device configuration entry with the Convert to Profile button -->
 
-## Profile Location
+The plugin writes `Profiles/<Name>.ini` (spaces are removed from the name), reloads all profiles, and removes the device configuration from project settings, since the profile now does its job. Only settings that differ from the defaults are written.
 
-Profiles are stored in:
+> [!NOTE]
+> The `Profiles` folder must be writable. If the plugin is installed in the engine (for example from Fab), copy it into your project's `Plugins` folder before converting, or the profile can't be saved.
 
-```
-JoystickPlugin/Profiles/*.ini
-```
+### By hand
 
-This folder is included with the plugin and profiles are automatically packaged with your project.
+1. Copy the device's **Device Hash** from **Connected Devices** in [Settings](Settings#information).
+2. Create a new `.ini` file in the plugin's `Profiles` folder, named after the device, such as `LogitechG920.ini`.
+3. Add a `[Joystick]` section with `DeviceHash`, then the axis, button and force feedback sections you need.
+4. Restart the editor. Profiles are only read at startup and after **Convert to Profile**.
+
+## Changing settings at runtime
+
+The **Joystick Profile Manager** reads and changes axis and button settings while the game runs. Use it for in-game options such as "Invert throttle" or a calibration screen.
+
+| Node | Description |
+|---|---|
+| **Get Joystick Profile Manager** | Returns the profile manager. |
+| **Get Axis Configuration** | Gets the current settings for an axis key, with profile and project settings combined. Returns false if the axis has none. |
+| **Update Axis Configuration** | Changes the settings for an axis key. Applies immediately. |
+| **Get Button Configuration** | Gets the current settings for a button key. Returns false if the button has none. |
+| **Update Button Configuration** | Changes the settings for a button key. Applies immediately. |
+
+Each node takes the input key, such as `Joystick_FANATEC_Wheel_Axis_1`, so it works directly with the key a player picked in an [Input Selector](Input-Selector). The device and index are worked out from the key.
+
+**Update** writes the change into **Device Configurations** in project settings. In the editor, that's saved to `DefaultInput.ini`. In a packaged game, save the player's choice yourself (for example in a SaveGame) and apply it again at startup.
+
+### Example: invert an axis
+
+`BPL_JoystickProfileExamples` (in `Content/WikiExamples/Profiles`) is a Blueprint Function Library with a **Set Axis Inverted** function that you can call from anywhere, such as a settings menu checkbox.
+
+<!-- IMG: profiles-set-axis-inverted.png — the Set Axis Inverted function graph -->
+
+1. **Get Axis Configuration** fetches the axis's current settings.
+2. **Select** uses those settings if the axis has some. Otherwise it uses a new configuration with the full -1..1 input and output range, so turning on remapping doesn't clamp the axis to 0..1.
+3. **Set Members** turns on **Remapping Enabled** and sets **Invert Input**.
+4. **Update Axis Configuration** applies the result, and **Success** reports whether it worked.
+
+To use it from a checkbox, call **Set Axis Inverted** from the checkbox's **On Check State Changed** event, passing the axis key and the new checked state.
+
+## Contributing profiles
+
+If you've made a profile for a device that isn't bundled, please share it by opening an issue or pull request with the `.ini` file and the device's make and model. Name it after the manufacturer and model, such as `LogitechG920.ini`.
 
 ## Troubleshooting
 
-### Profile Not Loading
+**The profile isn't applied.**
 
-- Ensure the file has a `.ini` extension
-- Check that the file is in the `Profiles` folder (not a subfolder)
-- Verify the INI file format is correct (no syntax errors)
-- Check the Output Log for profile loading messages
+- Check that the file is directly in the `Profiles` folder, not a subfolder, and ends in `.ini`.
+- Check that its `DeviceHash` matches **Connected Devices** exactly, or that its legacy `ProductGUID` matches the device's product GUID.
+- Restart the editor after editing the file.
+- Run the `Joystick.List` console command. Each device's **Profile** line shows whether a configuration was matched and how many axis and button overrides it has. See [Debugging](Debugging#console-commands).
+- With **Enable Logs** on, the Output Log lists each profile as it loads (`LogJoystickPlugin: Added joystick … configuration from profile: …`).
 
-### Profile Not Matching
+**An axis only goes from 0 to 1.** Its ranges aren't set. See the note under [`[AxisProperties_N]`](#axisproperties_n).
 
-- Verify the DeviceHash or ProductGUID matches your device exactly
-- Check that you're using the correct identifier type (DeviceHash is preferred)
-- Ensure there are no typos in the identifier
-
-### Profile Settings Not Applying
-
-- Remember that user-configured settings in Project Settings take precedence
-- Clear any existing device configurations in Project Settings to use profile defaults
-- Restart the project after creating/modifying profiles (they load at startup)
-
-## See Also
-
-- [Usage Guide](Usage) - Learn how to use joystick inputs in your project
-- [Setup Guide](Setup) - Initial plugin setup and configuration
+**A change in project settings doesn't override the profile.** Check that the configuration identifies the same device and uses the intended axis or button index. Device-level overrides must be enabled explicitly. See [How profiles and device configurations combine](#how-profiles-and-device-configurations-combine).
